@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <title>Net Röntgeni · Lal Matematik</title>
 <meta name="description" content="15 soruda TYT matematikte nerede takıldığını gör. Ücretsiz, kişisel rapor hemen ekranda.">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Net Röntgeni: 15 soruda eksiğini gör">
 <meta property="og:description" content="Ücretsiz TYT matematik testi. Raporun ve haftalık planın hemen ekranda.">
-<meta property="og:image" content="https://talhalal.github.io/net-rontgeni/kapak.png">
+<meta property="og:image" content="https://talhalal.github.io/net-rontgeni/kapak2.png">
 <meta property="og:url" content="https://talhalal.github.io/net-rontgeni/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,10 +16,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a2e);--sky:light-dark(#b0cfee,#1f3a68);--soft:light-dark(#e6f0fb,#1a2a47);--line:light-dark(#a9c6e6,#3a5684);--ink:light-dark(#1e2434,#e9f0fa);--navy:light-dark(#1f3a68,#cfe2f7);--mid:light-dark(#4c6488,#a9bedb);--bar:light-dark(#4f86c2,#7fb0e6);--rose:light-dark(#b23a55,#f0a0b2);--green:light-dark(#1f7a55,#86d3ae);--fill:light-dark(#1f3a68,#cfe2f7);--on:light-dark(#fff,#10203a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:#fff;--zemin:#f7fbff;--sky:#d6eafd;--soft:#ecf5fe;--line:#cfe1f3;--ink:#2d3c57;--navy:#2f5688;--mid:#5b7193;--bar:#86c0f2;--rose:#b04c68;--green:#2b7d5d;--fill:#aed6f9;--on:#1f4270;--nane:#e2f6ec;--lila:#eeebfe}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--zemin);color:var(--ink);font:17px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{color:var(--navy);line-height:1.15;font-weight:800}
 .wrap{max-width:760px;margin:0 auto;padding-inline:16px}
 button,input,select{font:inherit;color:inherit}
@@ -31,7 +31,7 @@ svg{display:block;width:100%;max-width:400px;margin:14px auto;height:auto}svg te
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header{background:var(--sky)}
+header{background:linear-gradient(120deg,#cfe7fd,#e3f1fe 55%,#ece8fe)}
 header .wrap{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding-block:18px 14px}
 header img{width:76px;height:76px;border-radius:50%;border:3px solid #fff;display:block}
 header h1{font-size:clamp(30px,8vw,42px);line-height:1.05}header p{color:var(--navy);font-weight:700}
@@ -52,7 +52,7 @@ input,select{min-height:50px;font-size:17px;border:1.5px solid var(--line);borde
 .sik{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
 .sik button{display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;background:var(--soft);border-color:transparent;font-size:18px}
 .sik button>span:first-child{flex:none;width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--on);display:grid;place-items:center;font-size:15px}
-.sik button[aria-pressed=true]{border-color:var(--fill);background:var(--sky);border-width:2.5px}
+.sik button[aria-pressed=true]{border-color:var(--bar);background:var(--fill);border-width:2.5px}.sik button[aria-pressed=true]>span:first-child{background:#fff}
 .sik .bos{font-size:16px;background:var(--bg);border-color:var(--line);justify-content:center;text-align:center}
 .git{display:flex;gap:10px;margin-top:22px}.git button{flex:1}
 @media(max-width:480px){.dots{grid-template-columns:repeat(8,1fr)}}
@@ -63,10 +63,10 @@ table.tar{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}.tar 
 .alan{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 2.6em;gap:10px 12px;align-items:center}
 .alan div{height:16px;background:var(--soft);border-radius:5px;overflow:hidden}.alan div i{display:block;height:100%;background:var(--bar)}
 .alan b{text-align:right}
-.sik1{background:var(--sky);border-radius:16px;padding:18px;margin-top:26px;color:var(--navy)}.sik1 b{font-size:20px;display:block;line-height:1.25}
+.sik1{background:var(--lila);border-radius:16px;padding:18px;margin-top:26px;color:var(--navy)}.sik1 b{font-size:20px;display:block;line-height:1.25}
 ol,ul{margin:0;padding:0;list-style:none}
 .plan li,.iz li{padding:14px 0;border-top:1.5px solid var(--line)}.plan b,.iz b{color:var(--navy)}
-.veli{background:var(--soft);border-radius:16px;padding:18px;margin-top:12px}.veli button{margin-top:14px}
+.veli{background:var(--nane);border-radius:16px;padding:18px;margin-top:12px}.veli button{margin-top:14px}
 .not{color:var(--mid);font-size:15px;margin-top:14px}
 .tur{color:var(--rose);font-weight:700;font-size:15px}
 .k{border-top:2px solid var(--line);padding-block:26px}.k h3{font-size:21px;margin-bottom:12px}.k h3 small{display:block;font-size:15px;color:var(--mid);font-weight:600;margin-top:4px}
@@ -97,7 +97,7 @@ footer{border-top:1.5px solid var(--line);padding-block:20px;color:var(--mid);fo
 <main class="wrap">
 <div id="giris"><h2>Matematikte nerede takılıyorsun?</h2>
 <p>15 soru, yaklaşık 25 dakika, ücretsiz. Bitirince eksik haritan ve bu haftaki planın hemen ekranda. Bilmediğin soruda “Bilmiyorum”u seç, raporun doğru çıksın.</p>
-<div class="onizle" role="img" aria-label="Örnek eksik haritası"><div class="alan"><span>Problemler</span><div><i style="width:20%"></i></div><b>1/5</b><span>Geometri</span><div><i style="width:50%"></i></div><b>2/4</b><span>Sayılar</span><div><i style="width:100%"></i></div><b>3/3</b></div></div>
+<div class="onizle" role="img" aria-label="Örnek eksik haritası"><div class="alan"><span>Problemler</span><div><i style="width:20%;background:#8cc4f5"></i></div><b>1/5</b><span>Geometri</span><div><i style="width:50%;background:#8fdcc2"></i></div><b>2/4</b><span>Sayılar</span><div><i style="width:100%;background:#b9b1f4"></i></div><b>3/3</b></div></div>
 <form id="bas" novalidate><label>Adın<input id="ad" autocomplete="given-name" maxlength="40" aria-describedby="hata"></label>
 <label>Sınıfın<select id="sinif" aria-describedby="hata"><option value="">Seç</option><option>9. sınıf</option><option>10. sınıf</option><option>11. sınıf</option><option>12. sınıf</option><option>Mezun</option></select></label>
 <p class="err" id="hata" aria-live="polite"></p><button class="main">Teste başla</button></form>
@@ -139,7 +139,7 @@ const sekilAlan=()=>{const A=[130,26],B=[50,212],C=[270,212],D=ara(A,B,2/3),E=ar
  return svg(320,240,'ABC üçgeninde DE, BC kenarına paralel. AD 4 cm, DB 2 cm, ADE üçgeninin alanı 16 santimetrekare.',
  `<polygon points="${[D,E,C,B].map(p=>p.join()).join(' ')}" fill="var(--sky)"/>`+cz(A,B)+cz(A,C)+cz(B,C)+cz(D,E)+yz(130,18,'A')+yz(36,218,'B')+yz(284,218,'C')+yz(D[0]-14,D[1]+4,'D')+yz(E[0]+14,E[1]+4,'E')+yz(90,86,'4')+yz(56,182,'2')+yz(143,122,'16 cm²'))};
 const sekilBahce=()=>svg(260,232,'Kenarı 8 metre olan kare bahçe ve alt kenarı çap olan yarım daire havuz.',
- `<rect x="40" y="16" width="180" height="180" fill="light-dark(#cfe8d2,#2c5a45)" stroke="var(--navy)" stroke-width="2.5"/><path d="M40 196A90 90 0 0 1 220 196Z" fill="var(--sky)" stroke="var(--navy)" stroke-width="2.5"/>`+yz(130,168,'havuz')+yz(130,60,'çim')+yz(130,220,'8 m')+yz(236,110,'8 m'));
+ `<rect x="40" y="16" width="180" height="180" fill="#d9f3e4" stroke="var(--navy)" stroke-width="2.5"/><path d="M40 196A90 90 0 0 1 220 196Z" fill="var(--sky)" stroke="var(--navy)" stroke-width="2.5"/>`+yz(130,168,'havuz')+yz(130,60,'çim')+yz(130,220,'8 m')+yz(236,110,'8 m'));
 
 const TUR={K:['Kural eksiği','Kuralı tam hatırlamadığın yerler var. O konularda önce kısa konu tekrarı, sonra soru.'],
  M:['Kurulum hatası','Soruyu işleme çevirirken bir bilgi dışarıda kalıyor. Verilenlerin altını çiz, hepsini kullandığından emin ol.'],
@@ -179,7 +179,7 @@ const S=[
 {k:'Daire ve alan',a:'Geometri',z:3,m:`<p>Bir kenarı 8 m olan kare biçimindeki bahçeye, bir kenarı çap olan yarım daire biçiminde bir havuz yapılmış, kalan kısım çimle kaplanmıştır.</p>${sekilBahce()}<p class="kok">Buna göre çimle kaplanan alan kaç m²’dir?</p>`,s:['32 − 8π','32 − 4π','64 − 16π','64 − 4π','64 − 8π'],d:4,
  e:{0:['K','Karenin alanı yerine çevresini aldın.'],1:['K','Alan yerine çevre hesabı yaptın.'],2:['M','Havuzun yarım daire olduğunu unuttun.'],3:['K','Yarım dairenin alanı yerine yay uzunluğunu aldın.']}}
 ];
-const ALAN=['Problemler','Geometri','Sayılar','Cebir ve fonksiyon','Olasılık'],H='ABCDE',ZOR=['','kolay','orta','zor'];
+const RENK={'Problemler':'#8cc4f5','Geometri':'#8fdcc2','Sayılar':'#b9b1f4','Cebir ve fonksiyon':'#f4b6cb','Olasılık':'#94dbe8'},ALAN=['Problemler','Geometri','Sayılar','Cebir ve fonksiyon','Olasılık'],H='ABCDE',ZOR=['','kolay','orta','zor'];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),$=i=>document.getElementById(i);
 
 const rapor=(ad,sinif,c,dk,o={})=>{
@@ -195,18 +195,18 @@ const rapor=(ad,sinif,c,dk,o={})=>{
   `${ad}, 15 soruluk TYT matematik testinde ${n} doğru yaptı. ${guc.d?`En iyi olduğu alan: ${guc.a.toLocaleLowerCase('tr')}. `:''}Önce çalışması gereken konular: ${ilk.map(i=>S[i].k.toLocaleLowerCase('tr').replace('ebob','EBOB')).join(', ')}.${en!=='B'?` En sık görülen sorun: ${TUR[en][0].toLocaleLowerCase('tr')}.`:' Yanlıştan çok boş bıraktığı soru var.'} Hedef: bu konuları tek tek kapatıp yeniden ölçmek.`;
  return `<div class="rap">${o.ornek?'<p class="not" style="margin:0 0 14px">Örnek öğrenci uydurmadır. Rapor, işaretlediği şıklardan otomatik çıktı.</p>':''}
  <h2>${esc(ad)}, 15 soruda ${n} doğru</h2><p>${esc(sinif)} · ${15-n-bos} yanlış, ${bos} boş${dk?` · ${dk} dakika`:''}</p>
- <h3>Eksik haritan</h3><div class="alan">${al.map(x=>`<span>${x.a}</span><div><i style="width:${100*x.d/x.t}%"></i></div><b>${x.d}/${x.t}</b>`).join('')}</div>
+ <h3>Eksik haritan</h3><div class="alan">${al.map(x=>`<span>${x.a}</span><div><i style="width:${100*x.d/x.t}%;background:${RENK[x.a]}"></i></div><b>${x.d}/${x.t}</b>`).join('')}</div>
  ${en?`<div class="sik1"><b>En çok puan kaybettiren şey: ${TUR[en][0].toLocaleLowerCase('tr')} (${say[en]} soru)</b>${TUR[en][1]}</div>
  <h3>Bu haftaki planın</h3><ol class="plan">${plan}</ol>${o.ders||''}
  <h3>Hatalarının izi</h3><p>İşaretlediğin şıklar büyük ihtimalle şunu gösteriyor:</p><ul class="iz" style="margin-top:12px">${[...y].sort((p,r)=>p-r).map(i=>`<li><b>${i+1}. soru, ${S[i].k}</b> <span class="tur">${c[i]===5?'boş':TUR[tur(i)][0].toLocaleLowerCase('tr')}</span><br>${c[i]===5?'Bilmediğini işaretledin. Bu konu temelden çalışılacak.':S[i].e[c[i]][1]}</li>`).join('')}</ul>`:'<div class="sik1"><b>Hepsi doğru.</b>Sıradaki adım süreli tam deneme.</div>'+(o.ders||'')}
  <h3>Velin için özet</h3><div class="veli"><p class="vt">${esc(vt)}</p>${o.veli?o.veli(vt):'<button class="kop">Özeti kopyala</button>'}</div>
- ${o.ornek?'<div class="sik1"><b>Ücretsiz canlı ders: 3 Ocak Pazar, 20.00</b>Bu testte en çok yanlış yapılan soruları birlikte çözüyoruz.</div>':''}
+ ${o.ornek?'<div class="sik1"><b>Ücretsiz canlı ders: 3 Ocak Pazar, 18.30</b>Bu testte en çok yanlış yapılan soruları birlikte çözüyoruz.</div>':''}
  <p class="not">15 soru ilk haritayı verir. Kesin seviye için tam deneme gerekir.</p></div>`};
 
 
 const DENEME=false,ADRES='https://talhalal.github.io/net-rontgeni/',FORM='https://docs.google.com/forms/d/e/1FAIpQLSfepzQLYl6L57_Q0eb7YSYTWaOvLTIb3WRRomGmZ3cBm6Iw8Q/formResponse',ALANID='entry.1216355005',
  GRUP='https://chat.whatsapp.com/GAyLuu6M4XY6VYW0akWawD?mode=gi_t',
- DERS=[['1. ders','3 Ocak Pazar, 20.00','2027-01-03T21:00:00+03:00'],['2. ders','10 Ocak Pazar, 20.00','2027-01-10T21:00:00+03:00']],
+ DERS=[['1. ders','3 Ocak Pazar, 18.30','2027-01-03T19:30:00+03:00'],['2. ders','10 Ocak Pazar, 18.30','2027-01-10T19:30:00+03:00']],
  SINIF=['9. sınıf','10. sınıf','11. sınıf','12. sınıf','Mezun'],KEY='net-rontgeni-1',KUY='net-rontgeni-kuyruk';
 const oku=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const temiz=t=>String(t).replace(/[|\s]+/g,' ').trim();
