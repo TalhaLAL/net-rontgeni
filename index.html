@@ -227,16 +227,17 @@ const acik=()=>DERS.filter(d=>Date.now()<Date.parse(d[2]));
 const grupBtn=`<a class="dug" href="${GRUP}" target="_blank" rel="noopener">WhatsApp grubuna katıl</a>`;
 const VELI=['Anne','Baba','Abla / ağabey','Büyükanne / büyükbaba','Diğer yakınım'];
 // Öğrenci ve veli iletişim alanları: test girişinde (g) ve paylaşılan rapordan ders kaydında (d) kullanılır.
-const iletisim=p=>`<label>WhatsApp numaran<input id="${p}tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05__ ___ __ __"></label>
- <div class="vkutu"><div><b>Veli bilgisi</b><p>Ders kaydın, test sonucun ve ders durumun hakkında gerektiğinde velini bilgilendirmek için istiyoruz. Kendi numaranı değil, velinin numarasını yaz.</p></div>
+const iletisim=p=>`<label id="${p}tkutu">WhatsApp numaran<input id="${p}tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05__ ___ __ __"></label>
+ <label class="onay"><input type="checkbox" id="${p}yok"><span>Kendi telefonum yok, velimin telefonunu kullanıyorum.</span></label>
+ <div class="vkutu"><div><b>Veli bilgisi</b><p>Ders kaydın, test sonucun ve ders durumun hakkında gerektiğinde velini bilgilendirmek için istiyoruz. Kendi numaran varsa buraya onu yazma.</p></div>
  <label>Velin kim?<select id="${p}kim"><option value="">Seç</option>${VELI.map(x=>`<option>${x}</option>`).join('')}</select></label>
  <label>Velinin adı<input id="${p}vad" autocomplete="off" maxlength="40"></label>
  <label>Velinin numarası<input id="${p}vtel" type="tel" inputmode="tel" autocomplete="off" placeholder="05__ ___ __ __"></label></div>
  <label class="onay"><input type="checkbox" id="${p}izin"><span>Bu bilgilerin ders kaydı ve Lal Matematik duyuruları için kullanılmasını, test raporumun ve ders durumumun velimle paylaşılabilmesini kabul ediyorum. Velimin haberi var.</span></label>`;
 const denetle=p=>{const g=x=>$(p+x).value.trim(),t=tel(g('tel')),kim=g('kim'),vad=temiz(g('vad').replace(/[\d·]/g,'')),vv=g('vtel'),v=tel(vv);
- const h=!t?['Kendi numaranı 05 ile başlayan 11 hane olarak yaz.','tel']:!kim?['Velinin kim olduğunu seç.','kim']:vad.length<2?['Velinin adını yaz.','vad']:!v?['Velinin numarasını 05 ile başlayan 11 hane olarak yaz.','vtel']:v===t?['Bu senin numaran. Velinin numarasını yazman gerekiyor.','vtel']:/(\d)\1{6}/.test(v.replace(/ /g,''))?['Bu numara geçerli görünmüyor. Velinin gerçek numarasını yaz.','vtel']:null;
+ const yok=$(p+'yok').checked,h=!yok&&!t?['Kendi numaranı 05 ile başlayan 11 hane olarak yaz.','tel']:!kim?['Velinin kim olduğunu seç.','kim']:vad.length<2?['Velinin adını yaz.','vad']:!v?['Velinin numarasını 05 ile başlayan 11 hane olarak yaz.','vtel']:!yok&&v===t?['İki numara aynı. Velinin numarasını yaz; kendi telefonun yoksa yukarıdaki kutuyu işaretle.','vtel']:/(\d)\1{6}/.test(v.replace(/ /g,''))?['Bu numara geçerli görünmüyor. Velinin gerçek numarasını yaz.','vtel']:null;
  const s=h||($(p+'izin').checked?null:['Devam etmek için onay kutusunu işaretle.','izin']);
- return s?{h:[s[0],p+s[1]]}:{tel:t,veli:`${kim} · ${vad} · ${v}`}};
+ return s?{h:[s[0],p+s[1]]}:{tel:yok?'Telefonu yok':t,veli:`${kim} · ${vad} · ${v}`}};
 const dersKart=()=>{const d=acik();
  if(st.ders&&!link)return`<div class="ders" id="ders"><h3>Yerin ayrıldı</h3><p>${esc(st.ders)}. Ders linkini ders günü WhatsApp grubunda paylaşıyoruz. Hafta içi her gün bir TYT sorusu da orada.</p>${grupBtn}</div>`;
  if(!d.length)return`<div class="ders" id="ders"><h3>Sıradaki ücretsiz ders</h3><p>Tarihi WhatsApp grubunda duyuruyoruz. Hafta içi her gün bir TYT sorusu da orada.</p>${grupBtn}</div>`;
@@ -258,7 +259,7 @@ $('bas').addEventListener('submit',e=>{e.preventDefault();const ad=temiz($('ad')
  if(!ad||!s){$('hata').textContent=!ad?'Önce adını yaz.':'Sınıfını seç.';$(!ad?'ad':'sinif').focus();return}
  const il=denetle('g');if(il.h){$('hata').textContent=il.h[0];$(il.h[1]).focus();return}
  degis({ad,sinif:s,tel:il.tel,veli:il.veli,t0:Date.now(),i:0,c:[],bitti:false,ders:'',id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),k:q.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24)||st.k},1)});
-$('bas').addEventListener('input',()=>{$('hata').textContent=''});
+$('bas').addEventListener('input',()=>{$('hata').textContent='';$('gtkutu').hidden=$('gyok').checked});
 $('coz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.j)degis({i:+d.j},1);
  else if(d.s){const c=[...st.c];c[st.i]=+d.s;degis({c})}
