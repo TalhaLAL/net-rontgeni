@@ -196,19 +196,19 @@ const rapor=(ad,sinif,c,dk,o={})=>{
  const vt=n===15?`${ad}, 15 soruluk TYT matematik testinde bütün soruları doğru yaptı. Sıradaki adım: süreli tam deneme.`:
   `${ad}, 15 soruluk TYT matematik testinde ${n} doğru yaptı. ${guc.d?`En iyi olduğu alan: ${guc.a.toLocaleLowerCase('tr')}. `:''}Önce çalışması gereken konular: ${ilk.map(i=>S[i].k.toLocaleLowerCase('tr').replace('ebob','EBOB')).join(', ')}.${en!=='B'?` En sık görülen sorun: ${TUR[en][0].toLocaleLowerCase('tr')}.`:' Yanlıştan çok boş bıraktığı soru var.'} Hedef: bu konuları tek tek kapatıp yeniden ölçmek.`;
  return `<div class="rap">${o.ornek?'<p class="not" style="margin:0 0 14px">Örnek öğrenci uydurmadır. Rapor, işaretlediği şıklardan otomatik çıktı.</p>':''}
- <h2>${esc(ad)}, 15 soruda ${n} doğru</h2><p>${esc(sinif)} · ${15-n-bos} yanlış, ${bos} boş${dk?` · ${dk} dakika`:''}</p>
+ <h2>${esc(ad)}, 15 soruda ${n} doğru</h2><p>${esc(sinif)} · ${15-n-bos} yanlış, ${bos} boş${dk&&dk<=180?` · ${dk} dakika`:''}</p>
  <h3>Eksik haritan</h3><div class="alan">${al.map(x=>`<span>${x.a}</span><div><i style="width:${100*x.d/x.t}%;background:${RENK[x.a]}"></i></div><b>${x.d}/${x.t}</b>`).join('')}</div>
  ${en?`<div class="sik1"><b>En çok puan kaybettiren şey: ${TUR[en][0].toLocaleLowerCase('tr')} (${say[en]} soru)</b>${TUR[en][1]}</div>
  <h3>Bu haftaki planın</h3><ol class="plan">${plan}</ol>${o.ders||''}
  <h3>Hatalarının izi</h3><p>İşaretlediğin şıklar büyük ihtimalle şunu gösteriyor:</p><ul class="iz" style="margin-top:12px">${[...y].sort((p,r)=>p-r).map(i=>`<li><b>${i+1}. soru, ${S[i].k}</b> <span class="tur">${c[i]===5?'boş':TUR[tur(i)][0].toLocaleLowerCase('tr')}</span><br>${c[i]===5?'Bilmediğini işaretledin. Bu konu temelden çalışılacak.':S[i].e[c[i]][1]}</li>`).join('')}</ul>`:'<div class="sik1"><b>Hepsi doğru.</b>Sıradaki adım süreli tam deneme.</div>'+(o.ders||'')}
- <h3>Velin için özet</h3><div class="veli"><p class="vt">${esc(vt)}</p>${o.veli?o.veli(vt):'<button class="kop">Özeti kopyala</button>'}</div>
+ ${o.veli||o.ornek?`<h3>Veli için özet</h3><div class="veli"><p class="vt">${esc(vt)}</p>${o.ornek?'<button class="kop">Özeti kopyala</button>':''}</div>`:''}
  ${o.ornek?'<div class="sik1"><b>Ücretsiz canlı ders: 3 Ocak Pazar, 18.30</b>Bu testte en çok yanlış yapılan soruları birlikte çözüyoruz.</div>':''}
  <p class="not">15 soru ilk haritayı verir. Kesin seviye için tam deneme gerekir.</p></div>`};
 
 
 const DENEME=false,ADRES='https://talhalal.github.io/net-rontgeni/',FORM='https://docs.google.com/forms/d/e/1FAIpQLSfepzQLYl6L57_Q0eb7YSYTWaOvLTIb3WRRomGmZ3cBm6Iw8Q/formResponse',ALANID='entry.1216355005',
  GRUP='https://chat.whatsapp.com/GAyLuu6M4XY6VYW0akWawD?mode=gi_t',
- DERS=[['1. ders','3 Ocak Pazar, 18.30','2027-01-03T19:30:00+03:00'],['2. ders','10 Ocak Pazar, 18.30','2027-01-10T19:30:00+03:00']],
+ DERS=[['1. ders','3 Ocak Pazar, 18.30','2027-01-03T19:30:00+03:00']],
  SINIF=['9. sınıf','10. sınıf','11. sınıf','12. sınıf','Mezun'],KEY='net-rontgeni-1',KUY='net-rontgeni-kuyruk';
 const oku=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const temiz=t=>String(t).replace(/[|\s]+/g,' ').trim();
@@ -227,28 +227,27 @@ const acik=()=>DERS.filter(d=>Date.now()<Date.parse(d[2]));
 const grupBtn=`<a class="dug" href="${GRUP}" target="_blank" rel="noopener">WhatsApp grubuna katıl</a>`;
 const VELI=['Anne','Baba','Abla / ağabey','Büyükanne / büyükbaba','Diğer yakınım'];
 // Öğrenci ve veli iletişim alanları: test girişinde (g) ve paylaşılan rapordan ders kaydında (d) kullanılır.
-const iletisim=(p,mezun)=>`<label>WhatsApp numaran<input id="${p}tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05__ ___ __ __"></label>
- <div class="vkutu"><div><b>Veli bilgisi</b> <small id="${p}ist" ${mezun?'':'hidden'}>mezunsan isteğe bağlı</small><p>Ders kaydın ve ders durumun hakkında gerektiğinde velini bilgilendirmek için istiyoruz. Kendi numaranı değil, velinin numarasını yaz.</p></div>
+const iletisim=p=>`<label>WhatsApp numaran<input id="${p}tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05__ ___ __ __"></label>
+ <div class="vkutu"><div><b>Veli bilgisi</b><p>Ders kaydın, test sonucun ve ders durumun hakkında gerektiğinde velini bilgilendirmek için istiyoruz. Kendi numaranı değil, velinin numarasını yaz.</p></div>
  <label>Velin kim?<select id="${p}kim"><option value="">Seç</option>${VELI.map(x=>`<option>${x}</option>`).join('')}</select></label>
  <label>Velinin adı<input id="${p}vad" autocomplete="off" maxlength="40"></label>
  <label>Velinin numarası<input id="${p}vtel" type="tel" inputmode="tel" autocomplete="off" placeholder="05__ ___ __ __"></label></div>
- <label class="onay"><input type="checkbox" id="${p}izin"><span>Bu bilgilerin ders kaydı, ders durumu ve Lal Matematik duyuruları için kullanılmasını kabul ediyorum. 18 yaşından küçüksem velimin haberi var.</span></label>`;
-const denetle=(p,mezun)=>{const g=x=>$(p+x).value.trim(),t=tel(g('tel')),kim=g('kim'),vad=temiz(g('vad').replace(/[\d·]/g,'')),vv=g('vtel'),v=tel(vv),bos=mezun&&!kim&&!vad&&!vv;
- const h=!t?['Kendi numaranı 05 ile başlayan 11 hane olarak yaz.','tel']:bos?null:!kim?['Velinin kim olduğunu seç.','kim']:vad.length<2?['Velinin adını yaz.','vad']:!v?['Velinin numarasını 05 ile başlayan 11 hane olarak yaz.','vtel']:v===t?['Bu senin numaran. Velinin numarasını yazman gerekiyor.','vtel']:/(\d)\1{6}/.test(v.replace(/ /g,''))?['Bu numara geçerli görünmüyor. Velinin gerçek numarasını yaz.','vtel']:null;
+ <label class="onay"><input type="checkbox" id="${p}izin"><span>Bu bilgilerin ders kaydı ve Lal Matematik duyuruları için kullanılmasını, test raporumun ve ders durumumun velimle paylaşılabilmesini kabul ediyorum. Velimin haberi var.</span></label>`;
+const denetle=p=>{const g=x=>$(p+x).value.trim(),t=tel(g('tel')),kim=g('kim'),vad=temiz(g('vad').replace(/[\d·]/g,'')),vv=g('vtel'),v=tel(vv);
+ const h=!t?['Kendi numaranı 05 ile başlayan 11 hane olarak yaz.','tel']:!kim?['Velinin kim olduğunu seç.','kim']:vad.length<2?['Velinin adını yaz.','vad']:!v?['Velinin numarasını 05 ile başlayan 11 hane olarak yaz.','vtel']:v===t?['Bu senin numaran. Velinin numarasını yazman gerekiyor.','vtel']:/(\d)\1{6}/.test(v.replace(/ /g,''))?['Bu numara geçerli görünmüyor. Velinin gerçek numarasını yaz.','vtel']:null;
  const s=h||($(p+'izin').checked?null:['Devam etmek için onay kutusunu işaretle.','izin']);
- return s?{h:[s[0],p+s[1]]}:{tel:t,veli:bos?'yok':`${kim} · ${vad} · ${v}`}};
+ return s?{h:[s[0],p+s[1]]}:{tel:t,veli:`${kim} · ${vad} · ${v}`}};
 const dersKart=()=>{const d=acik();
  if(st.ders&&!link)return`<div class="ders" id="ders"><h3>Yerin ayrıldı</h3><p>${esc(st.ders)}. Ders linkini ders günü WhatsApp grubunda paylaşıyoruz. Hafta içi her gün bir TYT sorusu da orada.</p>${grupBtn}</div>`;
  if(!d.length)return`<div class="ders" id="ders"><h3>Sıradaki ücretsiz ders</h3><p>Tarihi WhatsApp grubunda duyuruyoruz. Hafta içi her gün bir TYT sorusu da orada.</p>${grupBtn}</div>`;
  return`<div class="ders" id="ders"><h3>Takıldığın soruları birlikte çözelim</h3><p>Ücretsiz canlı ders, Google Meet, 60 dakika. Bu testte en çok yanlış yapılan soruları Talha Hoca çözüyor.</p>
- <form id="kayit" novalidate><fieldset><legend>Hangi gün?</legend>${d.map((x,i)=>`<label class="sec"><input type="radio" name="gun" id="gun${i}" value="${x[0]} (${x[1]})" ${i?'':'checked'}>${x[1]}</label>`).join('')}</fieldset>
- ${st.tel&&!link?'':iletisim('d',(link||st).sinif==='Mezun')}
+ <form id="kayit" novalidate><p class="sec">${d[0][1]}</p>
  <p class="err" id="khata" aria-live="polite"></p><button class="main" id="kbtn">Yerimi ayır</button></form></div>`};
-const veliBtn=s=>vt=>`<a class="dug" href="https://wa.me/?text=${encodeURIComponent(vt+'\n\nRaporun tamamı: '+raporLink(s))}" target="_blank" rel="noopener">WhatsApp’tan velime gönder</a>`;
+const veliKart=()=>acik().length?`<div class="ders"><h3>Ücretsiz canlı ders</h3><p>${acik()[0][1]}, Google Meet, 60 dakika. Testte en çok yanlış yapılan soruları birlikte çözeceğiz.</p></div>`:'';
 const kaydet=()=>yaz(KEY,st);
 const ciz=()=>{const s=link||st;
  $('giris').hidden=!!(link||st.t0);$('coz').hidden=!!link||!st.t0||st.bitti;$('sonuc').hidden=!(link||st.bitti);
- if(link||st.bitti){$('sonuc').innerHTML=rapor(s.ad,s.sinif,s.c,s.dk,{ders:dersKart(),veli:veliBtn(s)})+`<button id="yeni" style="margin-top:20px;width:100%">${link?'Testi sen de çöz':'Testi baştan çöz'}</button>`}
+ if(link||st.bitti){$('sonuc').innerHTML=rapor(s.ad,s.sinif,s.c,s.dk,{ders:link?veliKart():dersKart(),veli:!!link})+(link?'':'<button id="yeni" style="margin-top:20px;width:100%">Testi baştan çöz</button>')}
  else if(st.t0){const q=S[st.i],a=st.c[st.i];
   $('coz').innerHTML=`<div class="dots" aria-label="Sorular">${S.map((_,j)=>`<button data-j="${j}" class="${st.c[j]!=null?'dolu':''}" ${j===st.i?'aria-current="true"':''} aria-label="${j+1}. soru${st.c[j]!=null?', işaretli':''}">${j+1}</button>`).join('')}</div>
   <div class="soru">${q.m}</div><div class="sik">${q.s.map((x,j)=>`<button data-s="${j}" aria-pressed="${a===j}"><span>${H[j]}</span><span>${x}</span></button>`).join('')}<button class="bos" data-s="5" aria-pressed="${a===5}">Bilmiyorum</button></div>
@@ -257,9 +256,9 @@ const ciz=()=>{const s=link||st;
 const degis=(o,ust)=>{Object.assign(st,o);kaydet();ciz();if(ust)scrollTo(0,0)};
 $('bas').addEventListener('submit',e=>{e.preventDefault();const ad=temiz($('ad').value),s=$('sinif').value;
  if(!ad||!s){$('hata').textContent=!ad?'Önce adını yaz.':'Sınıfını seç.';$(!ad?'ad':'sinif').focus();return}
- const il=denetle('g',s==='Mezun');if(il.h){$('hata').textContent=il.h[0];$(il.h[1]).focus();return}
+ const il=denetle('g');if(il.h){$('hata').textContent=il.h[0];$(il.h[1]).focus();return}
  degis({ad,sinif:s,tel:il.tel,veli:il.veli,t0:Date.now(),i:0,c:[],bitti:false,ders:'',id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),k:q.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24)||st.k},1)});
-$('bas').addEventListener('input',()=>{$('hata').textContent='';$('gist').hidden=$('sinif').value!=='Mezun'});
+$('bas').addEventListener('input',()=>{$('hata').textContent=''});
 $('coz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.j)degis({i:+d.j},1);
  else if(d.s){const c=[...st.c];c[st.i]=+d.s;degis({c})}
@@ -270,19 +269,19 @@ $('coz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else{degis({bitti:true,dk:Math.min(999,Math.max(1,Math.round((Date.now()-st.t0)/6e4)))},1);
    gonder(1,'T',st.id,st.ad,st.sinif,S.filter((x,j)=>x.d===st.c[j]).length,harf(st.c),st.dk,st.k||'dogrudan',st.tel,st.veli)}}});
 const tel=v=>{const n=v.replace(/\D/g,'').replace(/^(00)?90(?=5\d{9}$)/,'').replace(/^0/,'');return/^5\d{9}$/.test(n)?`0${n.slice(0,3)} ${n.slice(3,6)} ${n.slice(6,8)} ${n.slice(8)}`:''};
-$('sonuc').addEventListener('submit',async e=>{if(e.target.id!=='kayit')return;e.preventDefault();const s=link||st,il=st.tel&&!link?{tel:st.tel,veli:st.veli}:denetle('d',s.sinif==='Mezun');
- if(il.h){$('khata').textContent=il.h[0];$(il.h[1]).focus();return}
- const gun=document.querySelector('[name=gun]:checked').value,b=$('kbtn');b.disabled=true;b.textContent='Kaydediliyor';
+$('sonuc').addEventListener('submit',async e=>{if(e.target.id!=='kayit')return;e.preventDefault();const s=st;
+ const x=acik()[0]||DERS[0],gun=`${x[0]} (${x[1]})`,b=$('kbtn');b.disabled=true;b.textContent='Kaydediliyor';
  if(!st.id)st.id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
- const satir=[1,'D',st.id,s.ad,s.sinif,il.tel,gun,il.veli,link?'rapor-linki':st.k||'dogrudan'];
+ const satir=[1,'D',st.id,s.ad,s.sinif,s.tel,gun,s.veli,link?'rapor-linki':st.k||'dogrudan'];
  if(!kuyruk.some(x=>x===satir.map(temiz).join('|')))kuyruk.push(satir.map(temiz).join('|'));yaz(KUY,kuyruk);
- if(await bosalt()){if(link){$('ders').outerHTML=`<div class="ders" id="ders" tabindex="-1"><h3>Yerin ayrıldı</h3><p>${esc(gun)}. Ders linkini ders günü WhatsApp grubunda paylaşıyoruz.</p>${grupBtn}</div>`}else degis({ders:gun,tel:il.tel,veli:il.veli});$('ders').scrollIntoView({block:'center'})}
+ if(await bosalt()){if(link){$('ders').outerHTML=`<div class="ders" id="ders" tabindex="-1"><h3>Yerin ayrıldı</h3><p>${esc(gun)}. Ders linkini ders günü WhatsApp grubunda paylaşıyoruz.</p>${grupBtn}</div>`}else degis({ders:gun});$('ders').scrollIntoView({block:'center'})}
  else{b.disabled=false;b.textContent='Yerimi ayır';$('khata').textContent='Bağlantı kurulamadı. İnternetini kontrol edip tekrar dokun.'}});
 $('sonuc').addEventListener('input',()=>{if($('khata'))$('khata').textContent=''});
 $('sonuc').addEventListener('click',e=>{if(e.target.id!=='yeni')return;if(link){link=null;try{history.replaceState(null,'',location.pathname+location.search)}catch{}ciz();scrollTo(0,0)}else degis({t0:0,c:[],i:0,bitti:false,ders:''},1)});
 addEventListener('hashchange',()=>{link=linkOku();ciz();scrollTo(0,0)});
 const k=oku(KEY);if(k&&Array.isArray(k.c))st={...st,...k};
-link=linkOku();$('ilet').innerHTML=iletisim('g',st.sinif==='Mezun');$('ad').value=st.ad;$('sinif').value=st.sinif;ciz();bosalt();
+if(st.t0&&!st.tel)st={...st,t0:0,i:0,c:[],bitti:false,ders:''}; // eski sürümde başlanan test: önce iletişim bilgisi
+link=linkOku();$('ilet').innerHTML=iletisim('g');$('ad').value=st.ad;$('sinif').value=st.sinif;ciz();bosalt();
 }
 </script>
 </body>
